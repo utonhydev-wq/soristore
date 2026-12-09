@@ -22,14 +22,14 @@ import { useStoreStatus } from './lib/storeHours';
 type ThemeMode = 'light' | 'dark';
 
 function getInitialTheme(): ThemeMode {
-  if (typeof window === 'undefined') return 'light';
+  if (typeof window === 'undefined') return 'dark';
   try {
     const saved = window.localStorage.getItem('sori-theme');
-    if (saved === 'dark' || saved === 'light') return saved;
+    if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // Ignore storage access restrictions
   }
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  return 'dark';
 }
 
 export default function App() {
