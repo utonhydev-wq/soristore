@@ -1,0 +1,6 @@
+{
+  "name": "SORI STORE – Moda Praia & Resort",
+  "description": "Você fica linda vestida de luz! Bio site oficial da Sori Store Moda Praia em Cavaleiro, Jaboatão dos Guararapes – PE. Biquínis, maiôs, saídas de praia, moda resort e acessórios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
