@@ -102,7 +102,7 @@ export function ConciergeWidget({ statusInfo }: ConciergeWidgetProps) {
           className="animate-chat-panel-in flex max-h-[70dvh] w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-[#E7DACD] bg-white shadow-[0_20px_50px_-12px_rgba(31,26,23,0.22)] dark:border-[#3A3029] dark:bg-[#1E1916] dark:shadow-[0_24px_56px_-12px_rgba(0,0,0,0.68)]"
         >
           {/* Chat Header */}
-          <div className="flex items-center justify-between gap-3 border-b border-[#EFE6DC] bg-[#FAF8F5] px-4 py-3 dark:border-[#332B25] dark:bg-[#191512]">
+          <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#EFE6DC] bg-[#FAF8F5] px-4 py-3 dark:border-[#332B25] dark:bg-[#191512]">
             <div className="flex min-w-0 items-center gap-2.5">
               <div className="h-10 w-10 shrink-0 overflow-hidden rounded-full border border-[#F5B73B]/70 bg-[#E04A00]">
                 <img
@@ -143,8 +143,8 @@ export function ConciergeWidget({ statusInfo }: ConciergeWidgetProps) {
             </button>
           </div>
 
-          {/* Messages Feed */}
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#FAF8F5]/75 px-4 py-4 dark:bg-[#14110F]/85">
+          {/* Scrollable Messages Feed + Inline Quick-Reply Chips at End of Conversation */}
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-[#FAF8F5]/75 px-4 py-4 dark:bg-[#14110F]/85">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -180,29 +180,30 @@ export function ConciergeWidget({ statusInfo }: ConciergeWidgetProps) {
                 )}
               </div>
             ))}
+
+            {/* Quick-reply Chips inside scrollable flow (scrolls naturally with conversation) */}
+            <div className="pt-2">
+              <div className="flex flex-wrap gap-1.5">
+                {QUICK_REPLY_CHIPS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => sendUserMessage(chip)}
+                    className="transition-interactive min-h-[36px] cursor-pointer rounded-full border border-[#E5D8CA] bg-white px-3 py-1.5 text-[12px] font-medium text-[#4D443E] hover:border-[#E04A00]/45 hover:text-[#1F1A17] active:scale-[0.97] dark:border-[#3A3029] dark:bg-[#221D19] dark:text-[#D5C9BF] dark:hover:border-[#F5B73B]/50 dark:hover:bg-[#2C2520] dark:hover:text-[#F5EFE8]"
+                  >
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div ref={scrollEndRef} />
           </div>
 
-          {/* Quick-reply Chips */}
-          <div className="border-t border-[#F2EAE1] bg-white px-3.5 pb-2 pt-2.5 dark:border-[#2E2621] dark:bg-[#1E1916]">
-            <div className="flex flex-wrap gap-1.5">
-              {QUICK_REPLY_CHIPS.map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => sendUserMessage(chip)}
-                  className="transition-interactive min-h-[34px] cursor-pointer rounded-full border border-[#EAE0D5] bg-[#FAF8F5] px-3 py-1 text-[12px] font-medium text-[#4D443E] hover:border-[#E04A00]/45 hover:bg-white hover:text-[#1F1A17] active:scale-[0.97] dark:border-[#3A3029] dark:bg-[#27211D] dark:text-[#D5C9BF] dark:hover:border-[#F5B73B]/50 dark:hover:bg-[#302823] dark:hover:text-[#F5EFE8]"
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Input Form (16px strictly to prevent iOS Safari zoom) */}
+          {/* Fixed Input Form (16px strictly to prevent iOS Safari zoom) */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-[#EFE6DC] bg-white px-3 py-2.5 dark:border-[#332B25] dark:bg-[#1E1916]"
+            className="flex shrink-0 items-center gap-2 border-t border-[#EFE6DC] bg-white px-3 py-2.5 dark:border-[#332B25] dark:bg-[#1E1916]"
           >
             <label htmlFor="sori-chat-input" className="sr-only">
               Digite sua dúvida para a Sori Store
